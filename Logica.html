@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Libros deseados</title>
+<link rel="stylesheet" href="Stilelib.css">
+<link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="images/check-form_116472.png">
+    
+</head>
+<body>
+   <header>
+   <nav>
+        <a href="index.html">Pagina principal</a>
+        <a href="contacto.html"> Contactos</a>
+        <a class="nav-link" href="formularios.html">Registro de solicitud</a>
+    </nav>
+    </header>
+
+ <div class="carrusel1libros">
+        <div class="carousel-item active">
+            <img src="images/bannerestes.jpeg" class="d-block w-100" alt="...">
+        </div>
+
+    <h2>Logica</h2>
+    <pre>
+
+     import java.util.Scanner;
+    public class Ellugardeloslibrosperdidos {
+        static String[] libros = {"Cien años de soledad", "El principito", "Don Quijote", "Harry Potter", "La Odisea"};
+
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+
+            //  guardar datos del usuario
+            String fechaActual, fechaDevolucion, nom, libroSolicitado, ced;
+            int opcion;
+
+            System.out.println("BIENVENIDO A LA BIBLIOTECA VIRTUAL EL lugar de los libros perdidos");
+
+            // Menú principal
+            do {
+                System.out.println("\n--- MENÚ PRINCIPAL ---");
+                System.out.println("1. Ver libros disponibles");
+                System.out.println("2. Ingresar un libro");
+                System.out.println("3. Editar un libro");
+                System.out.println("4. Eliminar un libro");
+                System.out.println("5. Prestar un libro");
+                System.out.println("6. Salir");
+                System.out.print("Elija una opción: ");
+                opcion = sc.nextInt();
+                sc.nextLine();
+
+                // opcion
+                if (opcion == 1) {
+                    verLibros();
+                } else if (opcion == 2) {
+                    System.out.print("Escriba el nombre del libro que desea sugerir: ");
+                    String nuevoLibro = sc.nextLine();
+                    sugerirLibro(nuevoLibro);
+                } else if (opcion == 3) {
+                    System.out.print("Escriba el número del libro que desea editar: ");
+                    int numEditar = sc.nextInt();
+                    sc.nextLine();
+                    System.out.print("Escriba el nuevo nombre del libro: ");
+                    String nuevoNombre = sc.nextLine();
+                    editarLibro(numEditar, nuevoNombre);
+                } else if (opcion == 4) {
+                    System.out.print("Escriba el número del libro que desea eliminar: ");
+                    int numEliminar = sc.nextInt();
+                    sc.nextLine();
+                    eliminarLibro(numEliminar);
+                } else if (opcion == 5) {
+                    System.out.print("Digite su nombre: ");
+                    nom = sc.nextLine();
+
+                    System.out.print("Digite su cédula: ");
+                    ced = sc.nextLine();
+
+                    System.out.print("Fecha de préstamo: ");
+                    fechaActual = sc.nextLine();
+
+                    System.out.print("Fecha de devolución: ");
+                    fechaDevolucion = sc.nextLine();
+
+                    System.out.print("Digite libro a prestar: ");
+                    libroSolicitado = sc.nextLine();
+
+                    prestarLibro(libroSolicitado, nom);
+                } else if (opcion == 6) {
+                    System.out.println("Gracias por usar la biblioteca virtual.");
+                } else {
+                    System.out.println("Opción no válida.");
+                }
+
+            } while (opcion != 6);
+
+            sc.close();
+        }
+
+        //  ver libros disponibles
+        public static void verLibros() {
+            System.out.println("\n--- LIBROS DISPONIBLES ---");
+            for (int i = 0; i < libros.length; i++) {
+                if (libros[i] != null) {
+                    System.out.println((i + 1) + ". " + libros[i]);
+                }
+            }
+        }
+
+        //  sugerir un libro
+        public static void sugerirLibro(String libro) {
+            String[] nuevaLista = new String[libros.length + 1];
+            for (int i = 0; i < libros.length; i++) {
+                nuevaLista[i] = libros[i];
+            }
+            nuevaLista[libros.length] = libro;
+            libros = nuevaLista;
+            System.out.println("Libro ingresado correctamente.");
+        }
+
+        //  editar un libro
+        public static void editarLibro(int numero, String nuevoNombre) {
+            if (numero > 0 && numero <= libros.length && libros[numero - 1] != null) {
+                libros[numero - 1] = nuevoNombre;
+                System.out.println("Libro editado correctamente.");
+            } else {
+                System.out.println("Número de libro no válido.");
+            }
+        }
+
+        //  eliminar un libro
+        public static void eliminarLibro(int numero) {
+            if (numero > 0 && numero <= libros.length && libros[numero - 1] != null) {
+                libros[numero - 1] = null;
+                System.out.println("Libro eliminado correctamente.");
+            } else {
+                System.out.println("Número de libro no válido.");
+            }
+        }
+
+        //  prestar un libro
+        public static void prestarLibro(String libro, String nombre) {
+            boolean encontrado = false;
+            for (int i = 0; i < libros.length; i++) {
+                if (libros[i] != null && libros[i].equalsIgnoreCase(libro)) {
+                    libros[i] = null; // Lo quitamos de la lista
+                    System.out.println("El libro '" + libro + "' ha sido prestado a " + nombre);
+                    encontrado = true;
+                    break;
+                }
+            }
+            if (!encontrado) {
+                System.out.println("El libro '" + libro + "' no está disponible en el momento.");
+            }
+        }
+    }
+
+
+</pre>
+<hr>
+
+              <footer>
+    <p>📚El lugar de los libros perdidos </p>
+    <p>📱 301890674</p>
+    <p>💻 ellugardeloslibrosperdidos@gmail.com</p>
+        </footer>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+
+</body>
+</html>
